@@ -13,7 +13,7 @@ export function SiteFooter() {
               <span className="text-accent"> {site.name.split(" ")[1]}</span>
               <span className="text-accent">.</span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-muted">
               Full-stack software development and blockchain systems. Every project description here
               is grounded in public source code and clearly states its current status.
             </p>
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--hairline)] pt-6 text-xs text-faint sm:flex-row">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--hairline)] pt-6 text-[0.8125rem] text-faint sm:flex-row">
           <p>
             © {new Date().getFullYear()} {site.name}. Built with Next.js, TypeScript &amp; Tailwind
             CSS.

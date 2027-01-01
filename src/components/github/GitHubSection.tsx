@@ -39,7 +39,7 @@ export async function GitHubSection() {
             <span className="mono-label text-paper">github.com/{snapshot.profile.login}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.65rem] text-muted">
+            <span className="inline-flex items-center gap-2 border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.75rem] text-muted">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-sage" : "bg-accent"}`}
                 aria-hidden="true"
@@ -87,7 +87,7 @@ export async function GitHubSection() {
             {snapshot.repos.map((repo) => (
               <li
                 key={repo.fullName}
-                className="grid gap-3 px-5 py-4 transition-colors hover:bg-white/[0.02] sm:px-7 lg:grid-cols-[1.4fr_0.55fr_0.55fr_auto] lg:items-center lg:gap-6"
+                className="grid gap-3 px-5 py-4 transition-colors hover:bg-white/[0.04] sm:px-7 lg:grid-cols-[1.4fr_0.55fr_0.55fr_auto] lg:items-center lg:gap-6"
               >
                 <div className="min-w-0">
                   <a
@@ -100,15 +100,19 @@ export async function GitHubSection() {
                     <ArrowUpRight className="h-3.5 w-3.5 text-faint" aria-hidden="true" />
                   </a>
                   {repo.description ? (
-                    <p className="mt-1 line-clamp-1 text-xs text-muted">{repo.description}</p>
+                    <p className="mt-1 line-clamp-1 text-[0.8125rem] text-muted">
+                      {repo.description}
+                    </p>
                   ) : (
-                    <p className="mt-1 font-mono text-[0.68rem] text-faint">
+                    <p className="mt-1 font-mono text-[0.75rem] text-faint">
                       See repository README for details
                     </p>
                   )}
                 </div>
-                <span className="font-mono text-xs text-muted">{repo.language ?? "—"}</span>
-                <div className="flex items-center gap-4 font-mono text-xs text-faint">
+                <span className="font-mono text-[0.8125rem] text-muted">
+                  {repo.language ?? "—"}
+                </span>
+                <div className="flex items-center gap-4 font-mono text-[0.8125rem] text-faint">
                   <span className="inline-flex items-center gap-1" title="Stars">
                     <Star className="h-3 w-3" aria-hidden="true" /> {repo.stars}
                   </span>
@@ -132,7 +136,7 @@ export async function GitHubSection() {
         </div>
       </div>
 
-      <p className="mt-5 font-mono text-[0.7rem] text-faint">
+      <p className="mt-5 font-mono text-[0.75rem] text-faint">
         {isLive
           ? "Live data from api.github.com (cached 30 min). Repository counts are not treated as achievements."
           : "Showing the checked-in snapshot captured on 2027-01-01 because api.github.com is unavailable."}

@@ -177,7 +177,7 @@ export function ContactSection() {
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <p className="editorial-serif text-3xl leading-snug text-paper">Direct channels</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+          <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-muted">
             The email below is the public address listed on the GitHub profile. Prefer a quick note
             about the role, project or protocol you have in mind.
           </p>
@@ -196,7 +196,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="focus-ring inline-flex items-center gap-1.5 border border-[var(--hairline)] px-3 py-2 font-mono text-[0.68rem] text-muted transition-colors hover:border-accent hover:text-accent"
+                className="focus-ring inline-flex items-center gap-1.5 border border-[var(--hairline)] px-3 py-2 font-mono text-[0.75rem] text-muted transition-colors hover:border-accent hover:text-accent"
                 aria-label="Copy email address"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -213,7 +213,7 @@ export function ContactSection() {
 
             <div className="py-5">
               <p className="mono-label text-faint">RESPONSE EXPECTATION</p>
-              <p className="mt-2 text-xs leading-relaxed text-muted">
+              <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">
                 Messages are validated and spam-filtered server-side. When a mail delivery provider
                 is not configured, the form hands off a pre-filled email to your mail app so nothing
                 is silently lost.
@@ -261,10 +261,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
                   placeholder="Your name"
-                  className="focus-ring mt-2 w-full border border-[var(--hairline)] bg-ink px-4 py-3 text-sm text-paper placeholder:text-faint"
+                  className="focus-ring mt-2 w-full border border-[var(--hairline)] bg-ink px-4 py-3 text-[0.95rem] text-paper placeholder:text-faint"
                 />
                 {errors.name ? (
-                  <p id="contact-name-error" className="mt-1.5 text-xs text-accent">
+                  <p id="contact-name-error" className="mt-1.5 text-[0.8125rem] text-accent">
                     {errors.name}
                   </p>
                 ) : null}
@@ -286,10 +286,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "contact-email-error" : undefined}
                   placeholder="you@example.com"
-                  className="focus-ring mt-2 w-full border border-[var(--hairline)] bg-ink px-4 py-3 text-sm text-paper placeholder:text-faint"
+                  className="focus-ring mt-2 w-full border border-[var(--hairline)] bg-ink px-4 py-3 text-[0.95rem] text-paper placeholder:text-faint"
                 />
                 {errors.email ? (
-                  <p id="contact-email-error" className="mt-1.5 text-xs text-accent">
+                  <p id="contact-email-error" className="mt-1.5 text-[0.8125rem] text-accent">
                     {errors.email}
                   </p>
                 ) : null}
@@ -312,17 +312,17 @@ export function ContactSection() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "contact-message-error" : undefined}
                 placeholder="Tell me about the role, project or collaboration..."
-                className="focus-ring mt-2 w-full resize-y border border-[var(--hairline)] bg-ink px-4 py-3 text-sm text-paper placeholder:text-faint"
+                className="focus-ring mt-2 w-full resize-y border border-[var(--hairline)] bg-ink px-4 py-3 text-[0.95rem] text-paper placeholder:text-faint"
               />
               <div className="mt-1.5 flex justify-between">
                 {errors.message ? (
-                  <p id="contact-message-error" className="text-xs text-accent">
+                  <p id="contact-message-error" className="text-[0.8125rem] text-accent">
                     {errors.message}
                   </p>
                 ) : (
                   <span />
                 )}
-                <span className="font-mono text-[0.65rem] text-faint">
+                <span className="font-mono text-[0.75rem] text-faint">
                   {values.message.length} / 2000
                 </span>
               </div>
@@ -342,7 +342,7 @@ export function ContactSection() {
             {errors.form ? (
               <p
                 role="alert"
-                className="border border-accent/40 bg-accent/10 px-4 py-3 text-xs text-accent"
+                className="border border-accent/40 bg-accent/10 px-4 py-3 text-[0.8125rem] text-accent"
               >
                 {errors.form}
               </p>
@@ -351,7 +351,7 @@ export function ContactSection() {
             {status === "success" ? (
               <div
                 role="status"
-                className="border border-sage/40 bg-sage/10 px-4 py-4 text-xs leading-relaxed text-paper"
+                className="border border-sage/40 bg-sage/10 px-4 py-4 text-[0.8125rem] leading-relaxed text-paper"
               >
                 {delivery === "mailto" ? (
                   <>

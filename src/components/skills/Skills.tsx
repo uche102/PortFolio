@@ -28,13 +28,13 @@ export function Skills() {
                 </span>
               </div>
               <h3 className="mt-8 text-xl font-medium tracking-tight text-paper">{group.title}</h3>
-              <p className="mt-1.5 text-xs text-faint">{group.caption}</p>
+              <p className="mt-1.5 text-[0.8125rem] text-faint">{group.caption}</p>
 
               <ul className="mt-7 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border border-[var(--hairline)] bg-surface/70 px-2.5 py-1.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-accent/40 hover:text-paper"
+                    className="border border-[var(--hairline)] bg-surface/70 px-2.5 py-1.5 font-mono text-[0.75rem] text-muted transition-colors hover:border-accent/40 hover:text-paper"
                   >
                     {item}
                   </li>
@@ -45,7 +45,7 @@ export function Skills() {
         ))}
       </div>
 
-      <p className="mt-5 font-mono text-[0.7rem] text-faint">
+      <p className="mt-5 font-mono text-[0.75rem] text-faint">
         NOTE: Technologies are listed where they appear in shipped repositories — not as a claim of
         equal proficiency or certification.
       </p>

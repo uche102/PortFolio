@@ -52,7 +52,7 @@ export function About() {
         </Reveal>
 
         <Reveal delayMs={80}>
-          <div className="space-y-5 text-[0.98rem] leading-[1.8] text-muted">
+          <div className="space-y-5 text-[1.02rem] leading-[1.85] text-muted">
             <p>
               My work centres on full-stack software development with a focus on blockchain and Web3
               systems. On the web layer I build responsive React and Next.js frontends backed by
@@ -76,7 +76,7 @@ export function About() {
               <div key={area.index} className="bg-ink p-5">
                 <span className="mono-label text-accent">{area.index} /</span>
                 <h3 className="mt-3 text-sm font-medium text-paper">{area.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted">{area.detail}</p>
+                <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">{area.detail}</p>
               </div>
             ))}
           </div>

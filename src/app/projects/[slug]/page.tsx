@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div>
             <section>
               <p className="mono-label text-accent">OVERVIEW</p>
-              <div className="mt-6 space-y-5 text-[0.98rem] leading-[1.85] text-muted">
+              <div className="mt-6 space-y-5 text-[1.02rem] leading-[1.85] text-muted">
                 {project.description.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
@@ -120,8 +120,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <p className="mono-label text-accent">WHAT IT DOES</p>
               <ul className="mt-6 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
                 {project.highlights.map((item, i) => (
-                  <li key={item} className="flex gap-5 py-4 text-sm text-paper">
-                    <span className="font-mono text-xs text-accent">
+                  <li key={item} className="flex gap-5 py-4 text-[0.95rem] text-paper">
+                    <span className="font-mono text-[0.8125rem] text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="leading-relaxed text-muted">{item}</span>
@@ -146,10 +146,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       {project.architecture.map((row) => (
                         <tr key={row.layer}>
                           <td className="px-4 py-3.5 font-medium text-paper">{row.layer}</td>
-                          <td className="px-4 py-3.5 font-mono text-xs text-accent">
+                          <td className="px-4 py-3.5 font-mono text-[0.8125rem] text-accent">
                             {row.technology}
                           </td>
-                          <td className="px-4 py-3.5 text-xs leading-relaxed text-muted">
+                          <td className="px-4 py-3.5 text-[0.8125rem] leading-relaxed text-muted">
                             {row.role}
                           </td>
                         </tr>
@@ -167,7 +167,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
               <ul className="mt-4 space-y-3">
                 {project.verifiedNotes.map((note) => (
-                  <li key={note} className="flex gap-3 text-xs leading-relaxed text-muted">
+                  <li key={note} className="flex gap-3 text-[0.8125rem] leading-relaxed text-muted">
                     <span className="mt-1.5 h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
                     {note}
                   </li>
@@ -190,7 +190,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </div>
                 <div className="flex justify-between gap-4 py-3">
                   <dt className="mono-label text-faint">Repository created</dt>
-                  <dd className="text-right font-mono text-xs text-paper">{project.createdAt}</dd>
+                  <dd className="text-right font-mono text-[0.8125rem] text-paper">
+                    {project.createdAt}
+                  </dd>
                 </div>
                 <div className="py-3">
                   <dt className="mono-label text-faint">Languages</dt>
@@ -198,7 +200,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     {project.languages.map((lang) => (
                       <span
                         key={lang}
-                        className="border border-[var(--hairline)] px-2 py-1 font-mono text-[0.65rem] text-muted"
+                        className="border border-[var(--hairline)] px-2 py-1 font-mono text-[0.75rem] text-muted"
                       >
                         {lang}
                       </span>
@@ -214,7 +216,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="border border-[var(--hairline)] bg-surface/60 px-2.5 py-1.5 font-mono text-[0.68rem] text-muted"
+                    className="border border-[var(--hairline)] bg-surface/60 px-2.5 py-1.5 font-mono text-[0.75rem] text-muted"
                   >
                     {tech}
                   </li>

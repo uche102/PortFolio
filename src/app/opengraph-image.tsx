@@ -11,8 +11,8 @@ export default function OpenGraphImage() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#090a0c",
-        color: "#ece9e2",
+        background: "#16171a",
+        color: "#f7f5f0",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(to right, rgba(236,233,226,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(236,233,226,0.05) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(247,245,240,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(247,245,240,0.07) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
         }}
       />
@@ -37,10 +37,10 @@ export default function OpenGraphImage() {
           alignItems: "center",
         }}
       >
-        <div style={{ fontSize: 22, letterSpacing: "0.2em", color: "#e0a958" }}>
+        <div style={{ fontSize: 22, letterSpacing: "0.2em", color: "#f0b968" }}>
           NU. / PORTFOLIO
         </div>
-        <div style={{ fontSize: 18, letterSpacing: "0.15em", color: "#9b9a94" }}>
+        <div style={{ fontSize: 18, letterSpacing: "0.15em", color: "#c8c6bf" }}>
           GITHUB.COM/UCHE102
         </div>
       </div>
@@ -55,13 +55,13 @@ export default function OpenGraphImage() {
         >
           {site.name}
         </div>
-        <div style={{ fontSize: 30, color: "#e0a958", letterSpacing: "0.02em" }}>
+        <div style={{ fontSize: 30, color: "#f0b968", letterSpacing: "0.02em" }}>
           Full-Stack Software Developer · Blockchain &amp; Web3 Specialist
         </div>
         <div
           style={{
             fontSize: 22,
-            color: "#9b9a94",
+            color: "#c8c6bf",
             maxWidth: 900,
             lineHeight: 1.5,
           }}
@@ -74,10 +74,10 @@ export default function OpenGraphImage() {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          borderTop: "1px solid rgba(236,233,226,0.14)",
+          borderTop: "1px solid rgba(247,245,240,0.24)",
           paddingTop: 24,
           fontSize: 18,
-          color: "#6b6b66",
+          color: "#a3a29b",
           letterSpacing: "0.12em",
         }}
       >

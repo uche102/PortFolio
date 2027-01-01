@@ -35,10 +35,10 @@ export function Hero() {
 
             <div className="mt-7 flex items-center gap-4">
               <span className="h-px w-10 bg-accent/60" aria-hidden="true" />
-              <p className="mono-label text-paper sm:text-[0.78rem]">{site.title}</p>
+              <p className="mono-label text-paper sm:text-[0.8125rem]">{site.title}</p>
             </div>
 
-            <p className="mt-7 max-w-xl text-base leading-[1.75] text-muted sm:text-lg">
+            <p className="mt-7 max-w-xl text-[1.0625rem] leading-[1.75] text-muted sm:text-[1.2rem]">
               {site.intro}
             </p>
 
@@ -81,7 +81,7 @@ export function Hero() {
             <span className="mono-label text-faint">VERIFIED STACK / PUBLIC REPOS</span>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {stackTicker.map((item) => (
-                <li key={item} className="font-mono text-xs text-muted">
+                <li key={item} className="font-mono text-[0.8125rem] text-muted">
                   <span className="mr-2 text-accent/70">·</span>
                   {item}
                 </li>
