@@ -1,0 +1,31 @@
+{
+  "name": "nwakor-uche-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Nwakor Uche — Full-Stack Software Developer | Blockchain & Web3 Specialist",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"*.{json,ts,mjs,md}\""
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.3",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "lucide-react": "^1.98.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3"
+  }
+}
