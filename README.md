@@ -13,7 +13,8 @@ has paused features.
 
 ## Highlights
 
-- **Editorial dark UI** — warm off-white type, a single restrained amber accent, hairline grid
+- **Editorial dark UI** — lifted charcoal surfaces and high-contrast warm off-white type
+  (all text ≥ 6.5:1 against backgrounds), a single restrained amber accent, hairline grid
   architecture, IBM Plex Sans / Mono + Instrument Serif typography, and carefully scoped glass
   surfaces. No generic gradient blobs or decorative clutter.
 - **Complete section flow** — Hero, About, Technical Skills, Featured Projects (with category
@@ -38,9 +39,9 @@ has paused features.
 This codebase intentionally **does not invent** employment history, academic qualifications,
 awards, grants, production financial deployments, or unverified contact details:
 
-- The email address (`nwakoruche192@gmail.com`) is taken from the public GitHub profile.
-- No LinkedIn profile URL could be verified, so the LinkedIn control shows an honest
-  "pending" state until `NEXT_PUBLIC_LINKEDIN_URL` is set.
+- The email address (`nwakoruche192@gmail.com`) is taken from the public GitHub profile, and
+  the LinkedIn link points to the confirmed profile
+  (`https://www.linkedin.com/in/nwakor-u-6a7081285/`) configured in `src/data/site.ts`.
 - Project cards use architectural **schematics labelled as such**, not fabricated screenshots.
   The real PowerCircle logo from its repository is used where available.
 - Only original (non-fork) repositories are presented as authored work.
@@ -123,7 +124,7 @@ Copy `.env.example` to `.env.local` and set only what you need:
 | Variable                         | Required               | Purpose                                                                                                               |
 | -------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`           | Production recommended | Canonical URL for metadata, sitemap and Open Graph. Defaults to `VERCEL_URL` on Vercel, else `http://localhost:3000`. |
-| `NEXT_PUBLIC_LINKEDIN_URL`       | No                     | Your verified LinkedIn profile URL. Enables the LinkedIn link in Hero/Contact/Footer.                                 |
+| `NEXT_PUBLIC_LINKEDIN_URL`       | No                     | Overrides the confirmed LinkedIn profile URL in `src/data/site.ts` across Hero, Contact and JSON-LD.                  |
 | `GITHUB_TOKEN`                   | No                     | Raises GitHub API limit from 60 to 5,000 requests/hour. Never prefix with `NEXT_PUBLIC_`.                             |
 | `CONTACT_TO_EMAIL`               | For email delivery     | Destination inbox for contact messages.                                                                               |
 | `CONTACT_FROM_EMAIL`             | For Resend             | Verified sender address in Resend, e.g. `Portfolio <hello@yourdomain.com>`.                                           |
@@ -165,7 +166,7 @@ Replace `public/cv/nwakor-uche-cv.pdf` with your own PDF using the same filename
    - **Install Command:** `npm install`
 4. Under **Environment Variables**, add:
    - `NEXT_PUBLIC_SITE_URL` = your production URL (e.g. `https://your-domain.com`)
-   - `NEXT_PUBLIC_LINKEDIN_URL` = your LinkedIn URL once confirmed
+   - `NEXT_PUBLIC_LINKEDIN_URL` = your LinkedIn profile URL (already defaults to your confirmed profile in code)
    - `GITHUB_TOKEN` = optional token for higher GitHub API limits
    - `CONTACT_TO_EMAIL` + `CONTACT_FROM_EMAIL` + `RESEND_API_KEY` (or `CONTACT_WEBHOOK_URL`)
      to receive contact messages by email

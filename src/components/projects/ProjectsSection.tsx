@@ -68,7 +68,7 @@ export function ProjectsSection() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6">
-        <p className="text-xs leading-relaxed text-faint">
+        <p className="text-[0.8125rem] leading-relaxed text-faint">
           Visuals above are architectural schematics, not screenshots. Verified logos are used where
           supplied by the repository.
         </p>

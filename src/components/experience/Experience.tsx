@@ -34,14 +34,14 @@ export function Experience() {
                 <h3 className="text-xl font-medium tracking-[-0.02em] text-paper sm:text-2xl">
                   {entry.title}
                 </h3>
-                <p className="mt-3 max-w-2xl text-sm leading-[1.8] text-muted">
+                <p className="mt-3 max-w-2xl text-[0.95rem] leading-[1.85] text-muted">
                   {entry.description}
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {entry.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.65rem] text-faint"
+                      className="border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.75rem] text-faint"
                     >
                       {tag}
                     </li>
@@ -65,7 +65,7 @@ export function Experience() {
         ))}
       </div>
 
-      <p className="mt-6 font-mono text-[0.7rem] leading-relaxed text-faint">
+      <p className="mt-6 font-mono text-[0.75rem] leading-relaxed text-faint">
         SCOPE NOTE: No employment history, academic qualifications, awards, grants or follower
         counts are presented as achievements. Forked repositories are not claimed as original work.
       </p>

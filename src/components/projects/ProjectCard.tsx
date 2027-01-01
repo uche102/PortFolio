@@ -24,20 +24,20 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <h3 className="mt-3 text-[1.55rem] font-medium tracking-[-0.025em] text-paper">
           {project.name}
         </h3>
-        <p className="mt-1 text-sm text-accent/90">{project.tagline}</p>
-        <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
+        <p className="mt-1 text-[0.95rem] text-accent">{project.tagline}</p>
+        <p className="mt-4 flex-1 text-[0.9375rem] leading-[1.7] text-muted">{project.summary}</p>
 
         <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={`${project.name} technologies`}>
           {project.stack.slice(0, 6).map((tech) => (
             <li
               key={tech}
-              className="border border-[var(--hairline)] px-2 py-1 font-mono text-[0.65rem] text-muted"
+              className="border border-[var(--hairline)] px-2 py-1 font-mono text-[0.75rem] text-muted"
             >
               {tech}
             </li>
           ))}
           {project.stack.length > 6 ? (
-            <li className="px-2 py-1 font-mono text-[0.65rem] text-faint">
+            <li className="px-2 py-1 font-mono text-[0.75rem] text-faint">
               +{project.stack.length - 6}
             </li>
           ) : null}

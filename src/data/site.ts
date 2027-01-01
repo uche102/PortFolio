@@ -7,8 +7,9 @@ export const site = {
     "I build scalable web applications and blockchain-powered solutions, combining full-stack engineering with decentralised technologies to solve real-world problems.",
   email: "nwakoruche192@gmail.com", // Public profile email on github.com/uche102
   github: "https://github.com/uche102",
-  /** Set NEXT_PUBLIC_LINKEDIN_URL once the profile URL is confirmed. */
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
+  /** Confirmed LinkedIn profile; override with NEXT_PUBLIC_LINKEDIN_URL if it changes. */
+  linkedin:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/nwakor-u-6a7081285/",
   cvUrl: "/cv/nwakor-uche-cv.pdf",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ||

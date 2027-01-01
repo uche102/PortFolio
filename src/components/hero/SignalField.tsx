@@ -17,11 +17,11 @@ export function SignalField() {
         xmlns="http://www.w3.org/2000/svg"
       >
         {/* Concentric measurement arcs */}
-        <g stroke="rgba(236,233,226,0.14)" strokeWidth="0.8">
+        <g stroke="rgba(247,245,240,0.24)" strokeWidth="0.8">
           <circle cx="200" cy="248" r="168" strokeDasharray="2 7" />
           <circle cx="200" cy="248" r="122" />
           <circle cx="200" cy="248" r="76" strokeDasharray="4 6" />
-          <circle cx="200" cy="248" r="30" stroke="rgba(224,169,88,0.55)" />
+          <circle cx="200" cy="248" r="30" stroke="rgba(240,185,104,0.65)" />
         </g>
 
         {/* Axes */}
@@ -30,7 +30,7 @@ export function SignalField() {
           y1="24"
           x2="200"
           y2="472"
-          stroke="rgba(236,233,226,0.09)"
+          stroke="rgba(247,245,240,0.16)"
           strokeWidth="0.8"
         />
         <line
@@ -38,37 +38,37 @@ export function SignalField() {
           y1="248"
           x2="376"
           y2="248"
-          stroke="rgba(236,233,226,0.09)"
+          stroke="rgba(247,245,240,0.16)"
           strokeWidth="0.8"
         />
 
         {/* Signal paths between verified-domain nodes */}
-        <g className="animate-signal-drift" stroke="rgba(224,169,88,0.42)" strokeWidth="0.9">
+        <g className="animate-signal-drift" stroke="rgba(240,185,104,0.55)" strokeWidth="0.9">
           <path d="M96 140 L200 248 L304 172" />
           <path d="M200 248 L118 354 L286 330" />
-          <path d="M96 140 L118 354" stroke="rgba(236,233,226,0.16)" strokeDasharray="3 5" />
-          <path d="M304 172 L286 330" stroke="rgba(236,233,226,0.16)" strokeDasharray="3 5" />
+          <path d="M96 140 L118 354" stroke="rgba(247,245,240,0.26)" strokeDasharray="3 5" />
+          <path d="M304 172 L286 330" stroke="rgba(247,245,240,0.26)" strokeDasharray="3 5" />
         </g>
 
         {/* Nodes */}
         <g>
-          <circle cx="200" cy="248" r="4" fill="#e0a958" />
+          <circle cx="200" cy="248" r="4" fill="#f0b968" />
           <circle
             cx="200"
             cy="248"
             r="11"
-            stroke="rgba(224,169,88,0.35)"
+            stroke="rgba(240,185,104,0.48)"
             strokeWidth="0.8"
             className="animate-pulse-node"
           />
-          <circle cx="96" cy="140" r="3" fill="#ece9e2" />
-          <circle cx="304" cy="172" r="3" fill="#ece9e2" />
-          <circle cx="118" cy="354" r="3" fill="#ece9e2" />
-          <circle cx="286" cy="330" r="3" fill="#e0a958" />
+          <circle cx="96" cy="140" r="3" fill="#f7f5f0" />
+          <circle cx="304" cy="172" r="3" fill="#f7f5f0" />
+          <circle cx="118" cy="354" r="3" fill="#f7f5f0" />
+          <circle cx="286" cy="330" r="3" fill="#f0b968" />
         </g>
 
         {/* Crosshair corners */}
-        <g stroke="rgba(236,233,226,0.3)" strokeWidth="0.9">
+        <g stroke="rgba(247,245,240,0.42)" strokeWidth="0.9">
           <path d="M24 40V24h16" />
           <path d="M360 24h16v16" />
           <path d="M24 460v16h16" />
@@ -76,7 +76,7 @@ export function SignalField() {
         </g>
 
         {/* Annotations */}
-        <g fill="#8f8e88" fontFamily="monospace" fontSize="8" letterSpacing="1.6">
+        <g fill="#b8b7b0" fontFamily="monospace" fontSize="8" letterSpacing="1.6">
           <text x="34" y="52">
             SYS // 00
           </text>
@@ -92,7 +92,7 @@ export function SignalField() {
           <text x="300" y="448">
             SOROBAN
           </text>
-          <text x="212" y="242" fill="#e0a958">
+          <text x="212" y="242" fill="#f0b968">
             NU.01
           </text>
         </g>

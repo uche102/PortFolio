@@ -23,7 +23,7 @@ export function SectionHeading({ index, label, title, description, id }: Section
           {title}
         </h2>
         {description ? (
-          <p className="max-w-md text-sm leading-relaxed text-muted md:text-[0.95rem]">
+          <p className="max-w-md text-[0.95rem] leading-relaxed text-muted md:text-base">
             {description}
           </p>
         ) : null}

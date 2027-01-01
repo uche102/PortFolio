@@ -9,8 +9,8 @@ interface ProjectVisualProps {
   compact?: boolean;
 }
 
-const stroke = "rgba(236,233,226,0.24)";
-const accent = "#e0a958";
+const stroke = "rgba(247,245,240,0.34)";
+const accent = "#f0b968";
 
 function Schematic({ variant }: { variant: VisualVariant }) {
   switch (variant) {
@@ -126,7 +126,7 @@ function Schematic({ variant }: { variant: VisualVariant }) {
           </g>
           <path
             d="M30 128 L90 114 L150 132 L210 88 L270 102 L330 72 L370 80"
-            stroke="#ece9e2"
+            stroke="#f7f5f0"
             strokeWidth="1.1"
             opacity="0.65"
           />
@@ -205,7 +205,7 @@ export function ProjectVisual({
       ) : null}
 
       <div className="absolute left-4 top-4 flex items-center gap-2">
-        <span className="mono-label bg-ink/80 px-2 py-1 text-[0.6rem] text-accent">{label}</span>
+        <span className="mono-label bg-ink/85 px-2 py-1 text-[0.75rem] text-accent">{label}</span>
       </div>
       <span className="mono-label absolute bottom-4 right-4 bg-ink/75 px-2 py-1 text-[0.55rem] text-faint">
         SCHEMATIC · NOT A SCREENSHOT
