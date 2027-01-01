@@ -1,0 +1,97 @@
+import type { GitHubSnapshot } from "@/types";
+
+/** Snapshot captured from the public GitHub API on 2027-01-01. */
+export const githubFallback: GitHubSnapshot = {
+  profile: {
+    login: "uche102",
+    name: "Nwakor uche",
+    htmlUrl: "https://github.com/uche102",
+    publicRepos: 103,
+    followers: 5,
+    createdAt: "2022-08-15T19:07:49Z",
+  },
+  repos: [
+    {
+      name: "Powercircle",
+      fullName: "uche102/Powercircle",
+      htmlUrl: "https://github.com/uche102/Powercircle",
+      description:
+        "A Stellar-powered electricity marketplace connecting Nigerian consumers with alternative electricity providers.",
+      homepage: "https://powercircle.vercel.app",
+      language: "TypeScript",
+      stars: 0,
+      pushedAt: "2026-12-31T20:32:14Z",
+      fork: false,
+    },
+    {
+      name: "ComputeMesh",
+      fullName: "uche102/ComputeMesh",
+      htmlUrl: "https://github.com/uche102/ComputeMesh",
+      description: null,
+      homepage: "https://frontend-five-lake-66.vercel.app",
+      language: "C++",
+      stars: 0,
+      pushedAt: "2026-11-28T09:07:47Z",
+      fork: false,
+    },
+    {
+      name: "NexusFi",
+      fullName: "uche102/NexusFi",
+      htmlUrl: "https://github.com/uche102/NexusFi",
+      description: null,
+      homepage: "https://nexus-fi-navy.vercel.app",
+      language: "TypeScript",
+      stars: 0,
+      pushedAt: "2026-12-25T12:34:46Z",
+      fork: false,
+    },
+    {
+      name: "insurance-evaluator",
+      fullName: "uche102/insurance-evaluator",
+      htmlUrl: "https://github.com/uche102/insurance-evaluator",
+      description: null,
+      homepage: "https://frontend-9ajd.vercel.app",
+      language: "TypeScript",
+      stars: 0,
+      pushedAt: "2026-12-19T09:29:34Z",
+      fork: false,
+    },
+    {
+      name: "stellar-sentinel",
+      fullName: "uche102/stellar-sentinel",
+      htmlUrl: "https://github.com/uche102/stellar-sentinel",
+      description:
+        "Open-source observability and security monitoring platform for Stellar Soroban smart contracts.",
+      homepage: "https://stellar-sentinel.vercel.app",
+      language: "TypeScript",
+      stars: 1,
+      pushedAt: "2026-12-31T11:43:55Z",
+      fork: false,
+    },
+    {
+      name: "LockedIn",
+      fullName: "uche102/LockedIn",
+      htmlUrl: "https://github.com/uche102/LockedIn",
+      description:
+        "LockedIn — X Layer × Pump.fun Post-Quantum Season hackathon: check in 5 seconds if a memecoin creator really locked their tokens",
+      homepage: null,
+      language: "JavaScript",
+      stars: 0,
+      pushedAt: "2026-12-31T21:25:46Z",
+      fork: false,
+    },
+    {
+      name: "pactfi",
+      fullName: "uche102/pactfi",
+      htmlUrl: "https://github.com/uche102/pactfi",
+      description:
+        "Open-source community savings and cooperative finance protocol built on Stellar using Soroban smart contracts.",
+      homepage: "https://pactfi-three.vercel.app",
+      language: "TypeScript",
+      stars: 0,
+      pushedAt: "2027-01-01T01:18:36Z",
+      fork: false,
+    },
+  ],
+  source: "snapshot",
+};
