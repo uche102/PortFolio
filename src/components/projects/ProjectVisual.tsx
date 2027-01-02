@@ -5,6 +5,7 @@ interface ProjectVisualProps {
   variant: VisualVariant;
   label: string;
   image?: string;
+  screenshot?: string;
   name: string;
   compact?: boolean;
 }
@@ -180,6 +181,7 @@ export function ProjectVisual({
   variant,
   label,
   image,
+  screenshot,
   name,
   compact = false,
 }: ProjectVisualProps) {
@@ -189,10 +191,22 @@ export function ProjectVisual({
         compact ? "h-44" : "h-56 sm:h-64"
       }`}
     >
-      <div className="bg-architecture absolute inset-0 opacity-70" />
-      <div className="absolute inset-0 flex items-center justify-center p-3">
-        <Schematic variant={variant} />
-      </div>
+      {screenshot ? (
+        <Image
+          src={screenshot}
+          alt={`${name} interface screenshot`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          className="object-cover object-top"
+        />
+      ) : (
+        <>
+          <div className="bg-architecture absolute inset-0 opacity-70" />
+          <div className="absolute inset-0 flex items-center justify-center p-3">
+            <Schematic variant={variant} />
+          </div>
+        </>
+      )}
 
       {image ? (
         <Image
@@ -200,15 +214,15 @@ export function ProjectVisual({
           alt={`${name} project logo`}
           width={44}
           height={44}
-          className="absolute bottom-4 left-4 h-11 w-11 border border-[var(--hairline)] bg-ink object-contain p-1"
+          className="absolute bottom-4 left-4 z-10 h-11 w-11 border border-[var(--hairline)] bg-ink object-contain p-1"
         />
       ) : null}
 
-      <div className="absolute left-4 top-4 flex items-center gap-2">
+      <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
         <span className="mono-label bg-ink/85 px-2 py-1 text-[0.75rem] text-accent">{label}</span>
       </div>
-      <span className="mono-label absolute bottom-4 right-4 bg-ink/75 px-2 py-1 text-[0.55rem] text-faint">
-        SCHEMATIC · NOT A SCREENSHOT
+      <span className="mono-label absolute bottom-4 right-4 z-10 bg-ink/80 px-2 py-1 text-[0.65rem] text-faint">
+        {screenshot ? "REAL SCREENSHOT" : "SCHEMATIC · NOT A SCREENSHOT"}
       </span>
     </div>
   );

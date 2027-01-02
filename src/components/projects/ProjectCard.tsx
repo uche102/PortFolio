@@ -16,6 +16,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         variant={project.visual}
         label={`${String(index + 1).padStart(2, "0")} / ${project.category.toUpperCase()}`}
         image={project.image}
+        screenshot={project.screenshot}
         name={project.name}
       />
 

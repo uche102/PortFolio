@@ -69,8 +69,9 @@ export function ProjectsSection() {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6">
         <p className="text-[0.8125rem] leading-relaxed text-faint">
-          Visuals above are architectural schematics, not screenshots. Verified logos are used where
-          supplied by the repository.
+          {projects.some((project) => project.screenshot)
+            ? "Project visuals use real captures where available, with architectural schematics as fallback."
+            : "Visuals above are architectural schematics, not screenshots. Run npm run screenshots to capture real deployments; verified logos are used where supplied."}
         </p>
         <a
           href="https://github.com/uche102?tab=repositories"

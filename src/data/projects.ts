@@ -5,6 +5,10 @@ import type { Project } from "@/types";
  * language statistics, or the live deployments checked when this site was built.
  * Status caveats are intentionally explicit — nothing is inflated into a claim
  * of live payments, production deployments, awards, or employment.
+ *
+ * Real screenshots: run `npm run screenshots` on a machine with Playwright
+ * installed to capture live deployments into public/images/screenshots/ and
+ * automatically populate `screenshot` fields here.
  */
 export const projects: Project[] = [
   {
@@ -47,6 +51,25 @@ export const projects: Project[] = [
     visualLabel: "ENERGY / PLAN",
     image: "/images/powercircle-logo.png",
     createdAt: "2026-12-21",
+    caseStudy: {
+      problem:
+        "Households need a practical way to understand estimated appliance use and compare it with whole-home meter readings — without creating an account or relying on assumed live tariffs. An earlier provider-marketplace and payment direction was paused, so the public product needed an honest, self-contained loop.",
+      architectureDecision:
+        "Keep planner data browser-local and anonymous: appliance entries, tariff and meter readings stay in browser storage. Where a verifiable commitment is useful, anchor only a salted SHA-256 plan fingerprint via one Stellar Testnet Manage Data operation (100 stroops base fee; 0.5 XLM reserve on first entry), never raw household data or payments. On the server, a repository interface separates business rules from persistence so the Express + Zod API runs against PostgreSQL/Prisma in production or an explicitly labelled in-memory demo store.",
+      implementation: [
+        "Appliance presets with editable wattage, hours and quantity; untouched legacy 100 W placeholders are migrated to 'unknown' rather than treated as real values",
+        "What-if scenario planning, user-entered tariff calculations, two-reading meter comparison, and rough solar/battery starting points with installer caveats",
+        "Optional VARIAL Testnet anchoring that produces a local salted proof file and a Stellar Expert transaction link",
+        "Payment-mutating API endpoints gated to HTTP 503 by default while legacy provider, wallet, Stellar and Soroban code remains dormant",
+      ],
+      tradeoffs: [
+        "Planner figures are estimates from user-provided inputs — not live measurements, live tariffs, guaranteed supply or engineering-grade equipment sizing",
+        "The optional Testnet anchor makes the wallet address and fingerprint public; losing the local salt prevents independent verification of the plan",
+        "Provider discovery, accounts and payment flows are paused, so the repository contains more code than the current public product exposes",
+      ],
+      status:
+        "Public planner is live at powercircle.vercel.app. The checked-in hackathon report explicitly states that Soroban contract compilation and live Testnet execution were not claimed.",
+    },
     verifiedNotes: [
       "Public provider discovery, consumer/provider accounts and all payment flows are paused. No payment is available in the current public product.",
       "Planner figures are estimates from user-provided inputs, not live measurements, live tariffs or engineering-grade equipment sizing.",
@@ -112,6 +135,25 @@ export const projects: Project[] = [
     visual: "circuit",
     visualLabel: "TAP-02 / NAND",
     createdAt: "2026-10-31",
+    caseStudy: {
+      problem:
+        "On-chain verification of deterministic circuit execution usually means trusting a submitted output or rewriting the evaluator inside a contract. ComputeMesh needed a GenLayer Intelligent Contract to validate commitments and execution for ordered TAP-02 NAND, LATCH and REF records, including nested child circuits.",
+      architectureDecision:
+        "Put deterministic evaluation in a C++20 engine that parses and validates canonical TAP-02 records, resolves REF children with cycle/depth protection, and computes SHA-256 commitments. The GenLayer verifier recomputes the commitment and deterministically re-executes approved vectors rather than trusting claims. Consensus-based interpretation is confined to specification approval via gl.nondet.exec_prompt with validators independently repeating the interpretation.",
+      implementation: [
+        "C++20 engine with CMake build, OpenSSL SHA-256, differential test vectors and reusable headers under include/",
+        "GenLayer Intelligent Contract with approve_specification, verify_execution and constrained recovery for incompatible approvals — recomputes commitments and never offers an unrestricted reset",
+        "React/Vite frontend using genlayer-js for circuit registration and verification reads with an EIP-1193 wallet, plus a review-gated AI Circuit Builder that only feeds the deterministic verifier",
+        "Read-only C++ X Layer TapeOut differential client comparing local eval results against the pinned processor and circuit 1 on chain 196",
+      ],
+      tradeoffs: [
+        "REF vectors are rejected at approval time because child definitions are not part of the approval call; REF execution is checked by verify_execution once registered children are supplied",
+        "The live consensus approval path requires a GenLayer network with nondeterministic execution configured and cannot be proven by the local deterministic test suite alone",
+        "Storage schema and approval ABI changes require a new deployment rather than an in-place upgrade of the existing Studionet verifier",
+      ],
+      status:
+        "Studionet verifier deployed at 0x3Dc90F4fEd216d0156c2B7c5608ae848DaA94AE9. Local C++ and differential checks pass; live consensus approval still requires a funded GenLayer wallet and RPC credentials.",
+    },
     verifiedNotes: [
       "The live consensus approval path requires a GenLayer network with configured nondeterministic execution and cannot be proven by the local deterministic test suite alone.",
       "The deployer script has not been run against a live network from the repository because no wallet or RPC credentials are present.",
@@ -283,6 +325,24 @@ export const projects: Project[] = [
     visual: "pulse",
     visualLabel: "LEDGER / PULSE",
     createdAt: "2026-09-12",
+    caseStudy: {
+      problem:
+        "Soroban developers need visibility into what is happening on Stellar Testnet — ledger health, transaction outcomes, oracle price sanity and contract events — without stitching together raw RPC calls and manual queries.",
+      architectureDecision:
+        "Split the system into two complementary surfaces: a checkpointed indexer that fetches Testnet ledgers and events through @stellar/stellar-sdk, normalises them, and persists rows into PostgreSQL, advancing the last-processed-ledger checkpoint only after every event is saved; and a live dashboard reading Horizon and Soroban RPC directly for real-time network metrics.",
+      implementation: [
+        "TypeScript indexer under src/stellar and src/database with ledger-range fetching, event normalisation, checkpoint state and an explicit DATABASE_URL requirement",
+        "PostgreSQL persistence via pg for event records and indexer state",
+        "Live dashboard with Network Pulse (latest ledger, close times, transaction success rate, RPC health), transactions-per-ledger bars and a recent ledgers table",
+        "Multi-oracle XLM/USD median price guard that flags divergence or staleness, plus Explorer and Soroban event Sentinel views",
+      ],
+      tradeoffs: [
+        "The repository README is minimal, so behaviour is documented from the checked-in source and the live deployment rather than from marketing copy",
+        "The indexer requires a configured PostgreSQL connection and targets Stellar Testnet; the hosted dashboard reads public RPC endpoints and refreshes periodically",
+      ],
+      status:
+        "Open-source (ISC) with a live dashboard at stellar-sentinel.vercel.app and repository at github.com/uche102/stellar-sentinel.",
+    },
     verifiedNotes: [
       "The repository README is minimal; capabilities above are verified from the checked-in indexer source and the live dashboard.",
       "The indexer requires DATABASE_URL to be configured; it is scoped to Stellar Testnet.",
@@ -393,6 +453,7 @@ export const projects: Project[] = [
     docsUrl: "https://github.com/uche102/pactfi#readme",
     visual: "vault",
     visualLabel: "SOROBAN / CIRCLE",
+    image: "/images/pactfi-mark.svg",
     createdAt: "2026-12-31",
     verifiedNotes: [
       "Testnet only. Never send real funds: this is financial infrastructure under active development without an independent security audit.",

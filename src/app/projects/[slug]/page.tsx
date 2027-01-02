@@ -1,5 +1,6 @@
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, ShieldAlert } from "lucide-react";
@@ -100,10 +101,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             variant={project.visual}
             label={project.visualLabel}
             image={project.image}
+            screenshot={project.screenshot}
             name={project.name}
             compact={false}
           />
         </div>
+
+        {project.gallery?.length ? (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {project.gallery.map((src) => (
+              <div key={src} className="relative aspect-[16/10] border border-[var(--hairline)]">
+                <Image
+                  src={src}
+                  alt={`${project.name} additional screenshot`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+        ) : null}
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
           <div>
@@ -115,6 +133,70 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 ))}
               </div>
             </section>
+
+            {project.caseStudy ? (
+              <section className="mt-14 border-t border-[var(--hairline)] pt-10">
+                <p className="mono-label text-accent">CASE STUDY / ENGINEERING NOTES</p>
+                <div className="mt-6 space-y-8">
+                  <div>
+                    <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-paper">
+                      01 · The problem
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-[1.8] text-muted">
+                      {project.caseStudy.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-paper">
+                      02 · Architecture decision
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-[1.8] text-muted">
+                      {project.caseStudy.architectureDecision}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-paper">
+                      03 · What was built
+                    </h3>
+                    <ul className="mt-3 space-y-2.5">
+                      {project.caseStudy.implementation.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted"
+                        >
+                          <span className="mt-2 h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-paper">
+                      04 · Trade-offs &amp; limits
+                    </h3>
+                    <ul className="mt-3 space-y-2.5">
+                      {project.caseStudy.tradeoffs.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted"
+                        >
+                          <span className="mt-2 h-1 w-1 shrink-0 bg-faint" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="border-l border-accent/50 pl-5">
+                    <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-accent">
+                      05 · Current status
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] leading-[1.8] text-paper">
+                      {project.caseStudy.status}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            ) : null}
 
             <section className="mt-14">
               <p className="mono-label text-accent">WHAT IT DOES</p>
