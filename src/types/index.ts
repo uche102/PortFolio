@@ -8,6 +8,15 @@ export interface ArchitectureLayer {
   role: string;
 }
 
+/** Deep-dive narrative for a project, grounded in its repository docs. */
+export interface CaseStudy {
+  problem: string;
+  architectureDecision: string;
+  implementation: string[];
+  tradeoffs: string[];
+  status: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -25,6 +34,10 @@ export interface Project {
   visual: VisualVariant;
   visualLabel: string;
   image?: string;
+  /** Populated with a real capture from `npm run screenshots`; otherwise the schematic is shown. */
+  screenshot?: string;
+  gallery?: string[];
+  caseStudy?: CaseStudy;
   /** Explicit, source-backed caveats so capabilities are never overstated. */
   verifiedNotes: string[];
   architecture?: ArchitectureLayer[];

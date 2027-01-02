@@ -20,7 +20,11 @@ has paused features.
 - **Complete section flow** — Hero, About, Technical Skills, Featured Projects (with category
   filters), Experience & Achievements, live GitHub integration, and Contact.
 - **Dedicated project pages** — `/projects/[slug]` for all seven featured repositories, with
-  overview, highlights, architecture tables, verified scope/limits, stack and source links.
+  overview, engineering case studies (for PowerCircle, ComputeMesh and Stellar Sentinel),
+  highlights, architecture tables, verified scope/limits, stack and source links.
+- **Real screenshot support** — `npm run screenshots` captures the live deployments with
+  Playwright and wires them into the cards and detail pages; labelled schematics remain as
+  honest fallbacks until captures are supplied.
 - **Working CV download** — serves a real one-page, source-verified PDF from
   `public/cv/nwakor-uche-cv.pdf` (replaceable with your own CV; see below).
 - **Functional contact form** — server-side validation, honeypot, minimum-fill-time check,
@@ -42,8 +46,9 @@ awards, grants, production financial deployments, or unverified contact details:
 - The email address (`nwakoruche192@gmail.com`) is taken from the public GitHub profile, and
   the LinkedIn link points to the confirmed profile
   (`https://www.linkedin.com/in/nwakor-u-6a7081285/`) configured in `src/data/site.ts`.
-- Project cards use architectural **schematics labelled as such**, not fabricated screenshots.
-  The real PowerCircle logo from its repository is used where available.
+- Project cards use architectural **schematics labelled as such** until genuine captures are
+  added via `npm run screenshots`; no fake screenshots are generated. The real PowerCircle
+  badge and PactFi mark from their repositories are used where available.
 - Only original (non-fork) repositories are presented as authored work.
 - Skills listed in `src/data/skills.ts` appear in public repository manifests, source files or
   documented deployments. Docker and Linux were omitted because they could not be verified
@@ -80,14 +85,15 @@ local development.
 
 ### Available scripts
 
-| Script                           | Purpose                                                |
-| -------------------------------- | ------------------------------------------------------ |
-| `npm run dev`                    | Start the Next.js development server on `0.0.0.0:3000` |
-| `npm run build`                  | Create an optimised production build                   |
-| `npm run start`                  | Serve the production build on `0.0.0.0:3000`           |
-| `npm run typecheck`              | Run TypeScript checks with no emit                     |
-| `npm run format`                 | Format source files with Prettier                      |
-| `python3 scripts/generate-cv.py` | Regenerate the included source-verified CV PDF         |
+| Script                           | Purpose                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`                    | Start the Next.js development server on `0.0.0.0:3000`                                          |
+| `npm run build`                  | Create an optimised production build                                                            |
+| `npm run start`                  | Serve the production build on `0.0.0.0:3000`                                                    |
+| `npm run typecheck`              | Run TypeScript checks with no emit                                                              |
+| `npm run format`                 | Format source files with Prettier                                                               |
+| `npm run screenshots`            | Capture real deployment screenshots with Playwright (see `public/images/screenshots/README.md`) |
+| `python3 scripts/generate-cv.py` | Regenerate the included source-verified CV PDF                                                  |
 
 ### Project structure
 
@@ -111,8 +117,9 @@ src/
 └── types/index.ts
 public/
 ├── cv/                          # Downloadable CV PDF + replacement notes
-└── images/powercircle-logo.png  # Real logo from the PowerCircle repository
+└── images/                      # Real project logos + optional screenshots/
 scripts/generate-cv.py           # Zero-dependency PDF CV generator
+scripts/capture-screenshots.mjs  # Playwright screenshot helper
 ```
 
 ---
@@ -175,6 +182,10 @@ Replace `public/cv/nwakor-uche-cv.pdf` with your own PDF using the same filename
    and update `NEXT_PUBLIC_SITE_URL` if you do.
 6. Verify `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/api/github`, and a contact test
    submission on the live URL.
+7. In **Project → Settings → Deployment Protection**, turn off **Vercel Authentication** if you
+   want all `*.vercel.app` aliases to be publicly viewable (custom domains bypass it by default).
+   In **Project → Settings → Git**, enable automatic deployments from GitHub pushes if desired,
+   and consider adding `GITHUB_TOKEN` to avoid unauthenticated API rate limits.
 
 > The homepage and project pages are statically generated and revalidated every 30 minutes, so
 > GitHub updates appear automatically without redeploying. If `api.github.com` is unavailable,
